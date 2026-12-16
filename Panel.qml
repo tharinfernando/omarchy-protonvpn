@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -22,12 +23,12 @@ Panel {
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.4)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
-  readonly property color hoverFill: bar ? Style.hoverFillFor(bar.foreground, Color.accent) : "transparent"
-  readonly property color selectedFill: bar ? Style.selectedFillFor(bar.foreground, Color.accent) : "transparent"
+  readonly property color hoverFill: bar ? Style.hoverFillFor(bar.foreground, Commons.Color.accent) : "transparent"
+  readonly property color selectedFill: bar ? Style.selectedFillFor(bar.foreground, Commons.Color.accent) : "transparent"
 
   readonly property bool hasError: service && service.lastError !== ""
   readonly property string heroMeta: service ? (service.connected ? "Connected" : "Disconnected") : "Proton VPN"
@@ -408,7 +409,7 @@ Panel {
 
     hasCursor: rowSelected
     foreground: root.foreground
-    accent: Color.accent
+    accent: Commons.Color.accent
     fill: root.hoverFill
     currentFill: root.selectedFill
     implicitHeight: Math.max(Style.spacing.popupRowHeight + Style.space(8), rowContent.implicitHeight + Style.spacing.rowPaddingX)

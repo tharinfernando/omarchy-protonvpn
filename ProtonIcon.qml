@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 // Native rendering of the Proton VPN mark (the "sign" banner) as a single
 // canvas path, theme-colored. The path data comes from the official
@@ -80,7 +80,7 @@ Item {
     Text {
       anchors.centerIn: parent
       text: "!"
-      color: Color.background
+      color: Commons.Color.background
       font.pixelSize: Math.max(6, parent.height * 0.72)
       font.bold: true
     }

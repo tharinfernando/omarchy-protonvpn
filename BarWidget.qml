@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Proton VPN bar widget entry point. Owns the data source (Service) and the
@@ -49,8 +50,8 @@ BarWidget {
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   Loader {
     id: panelLoader
@@ -87,7 +88,7 @@ BarWidget {
           color: root.vpnConnected ? button.foreground : Qt.darker(button.foreground, 1.55)
           crossed: !root.vpnConnected
           warning: root.vpnWarning
-          badgeColor: root.bar ? root.bar.urgent : Color.urgent
+          badgeColor: root.bar ? root.bar.urgent : Commons.Color.urgent
         }
       }
     }
