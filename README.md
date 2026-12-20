@@ -55,6 +55,22 @@ protonvpn signin
 
 ## Setup
 
+1. Install and sign in to the required Proton VPN CLI:
+
+```bash
+omarchy pkg add proton-vpn-cli
+protonvpn signin
+```
+
+2. Install and enable the plugin:
+
+```bash
+omarchy plugin add https://github.com/tharinfernando/omarchy-protonvpn.git --enable
+omarchy bar move tharin.protonvpn --section right
+```
+
+For local development from a cloned checkout:
+
 ```bash
 ln -s "$(pwd)" ~/.config/omarchy/plugins/tharin.protonvpn
 omarchy plugin enable tharin.protonvpn
